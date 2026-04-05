@@ -1,15 +1,16 @@
 import React, { useState, useEffect } from 'react'
-import Score, { CHECKLIST_ITEMS } from './components/Score'
+import Score from './components/Score'
 import Worksheet from './components/Worksheet'
 import DataManager from './components/DataManager'
 
-function App() {
-  const [scores, setScores] = useState({
-    mind: new Array(CHECKLIST_ITEMS.mind.length).fill(false),
-    body: new Array(CHECKLIST_ITEMS.body.length).fill(false),
-    heart: new Array(CHECKLIST_ITEMS.heart.length).fill(false),
-  });
+const DEFAULT_SCORES = {
+  mind: { score: 5, topics: [] },
+  body: { score: 5, topics: [] },
+  heart: { score: 5, topics: [] }
+};
 
+function App() {
+  const [scores, setScores] = useState(DEFAULT_SCORES);
   const [notes, setNotes] = useState([]);
   const [isLoaded, setIsLoaded] = useState(false);
 
@@ -17,12 +18,27 @@ function App() {
   useEffect(() => {
     const savedScores = localStorage.getItem('donai_scores');
     const savedNotes = localStorage.getItem('donai_notes');
-    if (savedScores) setScores(JSON.parse(savedScores));
+    
+    if (savedScores) {
+      try {
+        const parsedData = JSON.parse(savedScores);
+        // 新しいデータ形式(scoreプロパティが存在する)かチェックし、古い形式ならリセット
+        if (parsedData.mind && typeof parsedData.mind.score === 'number') {
+          setScores(parsedData);
+        }
+      } catch (e) {
+        // Ignored
+      }
+    }
+    
     if (savedNotes) {
-      // Validate structure roughly
-      const parsedNotes = JSON.parse(savedNotes);
-      if (Array.isArray(parsedNotes)) {
-        setNotes(parsedNotes);
+      try {
+        const parsedNotes = JSON.parse(savedNotes);
+        if (Array.isArray(parsedNotes)) {
+          setNotes(parsedNotes);
+        }
+      } catch (e) {
+        // Ignored
       }
     }
     setIsLoaded(true);
@@ -37,12 +53,14 @@ function App() {
   }, [scores, notes, isLoaded]);
 
   const handleImport = (importedScores, importedNotes) => {
-    setScores(importedScores);
+    if (importedScores.mind && typeof importedScores.mind.score === 'number') {
+      setScores(importedScores);
+    } else {
+      alert('無効または古いフォーマットのデータです。');
+      return;
+    }
     setNotes(importedNotes);
   };
-
-  // Calculate Mind score for the Worksheet tank
-  const mindScore = scores.mind.filter(Boolean).length;
 
   return (
     <div className="container">
@@ -54,7 +72,7 @@ function App() {
       <Score scores={scores} setScores={setScores} />
       
       <Worksheet 
-        mindScore={mindScore}
+        mindScore={scores.mind.score}
         notes={notes}
         setNotes={setNotes}
       />

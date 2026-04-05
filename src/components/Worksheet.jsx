@@ -6,7 +6,6 @@ export default function Worksheet({ mindScore, notes, setNotes }) {
   const [noteType, setNoteType] = useState('positive');
   const boardRef = useRef(null);
 
-  // Drag state
   const [draggingId, setDraggingId] = useState(null);
   const [dragOffset, setDragOffset] = useState({ x: 0, y: 0 });
 
@@ -14,7 +13,6 @@ export default function Worksheet({ mindScore, notes, setNotes }) {
     e.preventDefault();
     if (!inputText.trim()) return;
 
-    // Default position near top center based on type
     const defaultX = noteType === 'positive' ? 50 : 250;
     const defaultY = 50;
 
@@ -34,11 +32,8 @@ export default function Worksheet({ mindScore, notes, setNotes }) {
     setNotes(prev => prev.filter(n => n.id !== id));
   };
 
-  // Drag handlers
   const handlePointerDown = (e, id, currentX, currentY) => {
-    e.preventDefault(); // Stop text selection
-    // Capture pointer events on the board rather than the window to keep it contained,
-    // actually doing it on the board onMove is enough.
+    e.preventDefault();
     const boardRect = boardRef.current.getBoundingClientRect();
     const offsetX = e.clientX - boardRect.left - currentX;
     const offsetY = e.clientY - boardRect.top - currentY;
@@ -64,7 +59,8 @@ export default function Worksheet({ mindScore, notes, setNotes }) {
     setDraggingId(null);
   };
 
-  const fillPercentage = (mindScore / 5) * 100;
+  // mindScore is now 0-10, so fill ratio depends on max 10
+  const fillPercentage = (mindScore / 10) * 100;
 
   return (
     <div className="card worksheet-container">
@@ -74,7 +70,6 @@ export default function Worksheet({ mindScore, notes, setNotes }) {
         付箋はドラッグして自由に配置できます。
       </p>
 
-      {/* Input controls */}
       <form onSubmit={handleAddNote} className="note-controls flex justify-center gap-4 mb-4 items-center">
         <input 
           type="text" 
@@ -94,7 +89,6 @@ export default function Worksheet({ mindScore, notes, setNotes }) {
         <button type="submit" className="add-note-btn">追加</button>
       </form>
 
-      {/* Interactive Board */}
       <div 
         className="worksheet-board"
         ref={boardRef}
@@ -102,18 +96,16 @@ export default function Worksheet({ mindScore, notes, setNotes }) {
         onPointerUp={handlePointerUp}
         onPointerLeave={handlePointerUp}
       >
-        {/* Central Tank Visualization */}
         <div className="tank-wrapper">
           <div className="tank-container">
             <div className="tank-water" style={{ height: `${fillPercentage}%` }}></div>
             <div className="tank-overlay">
-              <span>{mindScore} / 5</span>
+              <span>{mindScore} / 10</span>
               <span className="tank-label">エネルギー</span>
             </div>
           </div>
         </div>
 
-        {/* Existing Notes */}
         {notes.map(note => (
           <div 
             key={note.id}

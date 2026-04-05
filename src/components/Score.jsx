@@ -1,29 +1,5 @@
-import React from 'react';
+import React, { useState } from 'react';
 import './Score.css';
-
-export const CHECKLIST_ITEMS = {
-  mind: [
-    "頭がスッキリしている",
-    "深く集中できる",
-    "新しいアイデアが浮かぶ",
-    "考えがまとまりやすい",
-    "不安や焦りがない"
-  ],
-  body: [
-    "体が軽く感じる",
-    "朝スッキリ起きられた",
-    "食事がおいしい",
-    "十分な睡眠がとれた",
-    "痛みやだるさがなく快適だ"
-  ],
-  heart: [
-    "穏やかな自然な気持ちでいる",
-    "前向きでやる気がある",
-    "人への感謝を感じる",
-    "過度なストレスを感じない",
-    "楽しいこと・嬉しいことがあった"
-  ]
-};
 
 const PersonIcon = () => (
   <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="teal-icon">
@@ -59,86 +35,111 @@ const ArrowsOverlay = () => (
         <polygon points="0,0 6,3 0,6" fill="#A0AEC0" />
       </marker>
     </defs>
-    
-    {/* Body to Mind (Top-Center to Bottom-Left) */}
-    <line x1="38" y1="52" x2="28" y2="65" stroke="#A0AEC0" strokeWidth="1.5" markerStart="url(#arrowhead-start)" markerEnd="url(#arrowhead-end)" />
-    
-    {/* Body to Heart (Top-Center to Bottom-Right) */}
-    <line x1="62" y1="52" x2="72" y2="65" stroke="#A0AEC0" strokeWidth="1.5" markerStart="url(#arrowhead-start)" markerEnd="url(#arrowhead-end)" />
-    
-    {/* Mind to Heart (Bottom-Left to Bottom-Right) */}
-    <line x1="40" y1="80" x2="60" y2="80" stroke="#A0AEC0" strokeWidth="1.5" markerStart="url(#arrowhead-start)" markerEnd="url(#arrowhead-end)" />
+    {/* Body to Mind */}
+    <line x1="43" y1="35" x2="28" y2="60" stroke="#A0AEC0" strokeWidth="1.5" markerStart="url(#arrowhead-start)" markerEnd="url(#arrowhead-end)" />
+    {/* Body to Heart */}
+    <line x1="57" y1="35" x2="72" y2="60" stroke="#A0AEC0" strokeWidth="1.5" markerStart="url(#arrowhead-start)" markerEnd="url(#arrowhead-end)" />
+    {/* Mind to Heart */}
+    <line x1="38" y1="75" x2="62" y2="75" stroke="#A0AEC0" strokeWidth="1.5" markerStart="url(#arrowhead-start)" markerEnd="url(#arrowhead-end)" />
   </svg>
 );
 
 export default function Score({ scores, setScores }) {
-  const handleToggle = (category, index) => {
+  const [inputValues, setInputValues] = useState({ mind: '', body: '', heart: '' });
+
+  const handleScoreChange = (category, value) => {
+    setScores(prev => ({
+      ...prev,
+      [category]: { ...prev[category], score: parseInt(value, 10) }
+    }));
+  };
+
+  const handleAddTopic = (e, category) => {
+    e.preventDefault();
+    const text = inputValues[category].trim();
+    if (!text) return;
+    setScores(prev => ({
+      ...prev,
+      [category]: { ...prev[category], topics: [...prev[category].topics, text] }
+    }));
+    setInputValues(prev => ({ ...prev, [category]: '' }));
+  };
+
+  const handleDeleteTopic = (category, index) => {
     setScores(prev => {
-      const newCategory = [...prev[category]];
-      newCategory[index] = !newCategory[index];
-      return { ...prev, [category]: newCategory };
+      const newTopics = [...prev[category].topics];
+      newTopics.splice(index, 1);
+      return {
+        ...prev,
+        [category]: { ...prev[category], topics: newTopics }
+      };
     });
   };
 
-  const calculateTotal = (category) => {
-    return scores[category].filter(Boolean).length;
-  };
+  const grandTotal = scores.mind.score + scores.body.score + scores.heart.score;
 
-  const mindTotal = calculateTotal('mind');
-  const bodyTotal = calculateTotal('body');
-  const heartTotal = calculateTotal('heart');
-  const grandTotal = mindTotal + bodyTotal + heartTotal;
-
-  const renderChecklist = (category, title) => (
-    <div className="check-box-wrapper">
-      <ul className="score-check-list">
-        {CHECKLIST_ITEMS[category].map((item, idx) => (
-          <li key={idx} className="score-check-item">
-            <label>
-              <input 
-                type="checkbox" 
-                checked={scores[category][idx] || false}
-                onChange={() => handleToggle(category, idx)}
-              />
-              <span className="check-text">{item}</span>
-            </label>
+  const renderTopics = (category, title) => (
+    <div className="topics-box-wrapper">
+      <ul className="topics-list">
+        {scores[category].topics.map((item, idx) => (
+          <li key={idx} className="topic-item">
+            <span className="topic-text">✔ {item}</span>
+            <button type="button" onClick={() => handleDeleteTopic(category, idx)} className="topic-del-btn">✕</button>
           </li>
         ))}
       </ul>
+      <form onSubmit={(e) => handleAddTopic(e, category)} className="add-topic-form">
+        <input 
+          type="text" 
+          value={inputValues[category]}
+          onChange={(e) => setInputValues(prev => ({ ...prev, [category]: e.target.value }))}
+          placeholder="＋ トピックを追加"
+          className="topic-input"
+        />
+      </form>
     </div>
+  );
+
+  const ScoreDropdown = ({ category }) => (
+    <select 
+      className="score-dropdown"
+      value={scores[category].score}
+      onChange={(e) => handleScoreChange(category, e.target.value)}
+    >
+      {[...Array(11)].map((_, i) => (
+        <option key={i} value={i}>{i}</option>
+      ))}
+    </select>
   );
 
   return (
     <div className="score-container">
-      {/* Workshet Header */}
       <div className="worksheet-header">
         <span className="header-icon">✍</span> WORKSHEET
       </div>
 
-      {/* Main Container */}
       <div className="score-inner">
-        {/* Grand Total */}
-        <div className="grand-total-section">
-          <span className="sc-label">全体</span>
-          <div className="sc-value-group underline-teal">
-            <span className="sc-value">{grandTotal}</span>
-            <span className="sc-unit">点</span>
-          </div>
-        </div>
-
-        {/* Triangle Layout Area */}
         <div className="triangle-layout">
           <ArrowsOverlay />
 
+          {/* Center (Grand Total) */}
+          <div className="center-total-section">
+            <span className="sc-label">全体</span>
+            <div className="sc-value-group underline-teal">
+              <span className="sc-value grand-val">{grandTotal}</span>
+              <span className="sc-unit">点</span>
+            </div>
+          </div>
+
           {/* Body Section (Top Center) */}
           <div className="node-section body-section">
-            {renderChecklist('body', 'カラダ')}
+            {renderTopics('body', 'カラダ')}
             <div className="node-icon-wrapper mt-4">
               <PersonIcon />
             </div>
             <div className="node-score underline-teal">
               <span className="sc-label">カラダ</span>
-              <span className="sc-value">{bodyTotal}</span>
+              <ScoreDropdown category="body" />
               <span className="sc-unit">点</span>
             </div>
           </div>
@@ -150,10 +151,10 @@ export default function Score({ scores, setScores }) {
             </div>
             <div className="node-score underline-teal mb-4">
               <span className="sc-label">アタマ</span>
-              <span className="sc-value">{mindTotal}</span>
+              <ScoreDropdown category="mind" />
               <span className="sc-unit">点</span>
             </div>
-            {renderChecklist('mind', 'アタマ')}
+            {renderTopics('mind', 'アタマ')}
           </div>
 
           {/* Heart Section (Bottom Right) */}
@@ -163,10 +164,10 @@ export default function Score({ scores, setScores }) {
             </div>
             <div className="node-score underline-teal mb-4">
               <span className="sc-label">ココロ</span>
-              <span className="sc-value">{heartTotal}</span>
+              <ScoreDropdown category="heart" />
               <span className="sc-unit">点</span>
             </div>
-            {renderChecklist('heart', 'ココロ')}
+            {renderTopics('heart', 'ココロ')}
           </div>
         </div>
       </div>
