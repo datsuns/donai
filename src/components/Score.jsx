@@ -28,19 +28,23 @@ const HeartIcon = () => (
 const ArrowsOverlay = () => (
   <svg className="arrows-overlay" viewBox="0 0 100 100" preserveAspectRatio="none">
     <defs>
-      <marker id="arrowhead-start" markerWidth="6" markerHeight="6" refX="2" refY="3" orient="auto-start-reverse">
-        <polygon points="6,0 0,3 6,6" fill="#A0AEC0" />
+      {/* userSpaceOnUseでストローク幅の影響をリセットし、きれいな三角形を描画 */}
+      <marker id="arrowhead-start" markerWidth="8" markerHeight="8" refX="0" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+        <polygon points="8,0 0,4 8,8" fill="#A0AEC0" />
       </marker>
-      <marker id="arrowhead-end" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto">
-        <polygon points="0,0 6,3 0,6" fill="#A0AEC0" />
+      <marker id="arrowhead-end" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+        <polygon points="0,0 8,4 0,8" fill="#A0AEC0" />
       </marker>
     </defs>
-    {/* Body to Mind */}
-    <line x1="43" y1="35" x2="28" y2="60" stroke="#A0AEC0" strokeWidth="0.5" markerStart="url(#arrowhead-start)" markerEnd="url(#arrowhead-end)" />
+    
+    {/* Body to Mind (長さを短くし、開始位置を下げる) */}
+    <line x1="38" y1="46" x2="30" y2="60" stroke="#A0AEC0" strokeWidth="1" markerStart="url(#arrowhead-start)" markerEnd="url(#arrowhead-end)" />
+    
     {/* Body to Heart */}
-    <line x1="57" y1="35" x2="72" y2="60" stroke="#A0AEC0" strokeWidth="0.5" markerStart="url(#arrowhead-start)" markerEnd="url(#arrowhead-end)" />
+    <line x1="62" y1="46" x2="70" y2="60" stroke="#A0AEC0" strokeWidth="1" markerStart="url(#arrowhead-start)" markerEnd="url(#arrowhead-end)" />
+    
     {/* Mind to Heart */}
-    <line x1="38" y1="75" x2="62" y2="75" stroke="#A0AEC0" strokeWidth="0.5" markerStart="url(#arrowhead-start)" markerEnd="url(#arrowhead-end)" />
+    <line x1="42" y1="72" x2="58" y2="72" stroke="#A0AEC0" strokeWidth="1" markerStart="url(#arrowhead-start)" markerEnd="url(#arrowhead-end)" />
   </svg>
 );
 
