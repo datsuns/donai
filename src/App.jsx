@@ -72,7 +72,7 @@ function App() {
       <Score scores={scores} setScores={setScores} />
       
       <Worksheet 
-        mindScore={scores.mind.score}
+        totalScore={scores.mind.score + scores.body.score + scores.heart.score}
         notes={notes}
         setNotes={setNotes}
       />

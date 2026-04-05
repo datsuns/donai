@@ -1,7 +1,7 @@
 import React, { useState, useRef } from 'react';
 import './Worksheet.css';
 
-export default function Worksheet({ mindScore, notes, setNotes }) {
+export default function Worksheet({ totalScore, notes, setNotes }) {
   const [inputText, setInputText] = useState('');
   const [noteType, setNoteType] = useState('positive');
   const boardRef = useRef(null);
@@ -59,12 +59,12 @@ export default function Worksheet({ mindScore, notes, setNotes }) {
     setDraggingId(null);
   };
 
-  // mindScore is now 0-10, so fill ratio depends on max 10
-  const fillPercentage = (mindScore / 10) * 100;
+  // totalScore is 0-30, so fill ratio depends on max 30
+  const fillPercentage = (totalScore / 30) * 100;
 
   return (
     <div className="card worksheet-container">
-      <h2 className="score-title">心理的リソースのタンク（アタマ）</h2>
+      <h2 className="score-title">心理的リソースのタンク（全体）</h2>
       <p className="text-center mb-4 text-secondary text-sm">
         プラス要因（入ってくるもの）とマイナス要因（出ていくもの）を整理しましょう。
         付箋はドラッグして自由に配置できます。
@@ -100,7 +100,7 @@ export default function Worksheet({ mindScore, notes, setNotes }) {
           <div className="tank-container">
             <div className="tank-water" style={{ height: `${fillPercentage}%` }}></div>
             <div className="tank-overlay">
-              <span>{mindScore} / 10</span>
+              <span>{totalScore} / 30</span>
               <span className="tank-label">エネルギー</span>
             </div>
           </div>
