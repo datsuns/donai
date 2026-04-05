@@ -36,11 +36,11 @@ const ArrowsOverlay = () => (
       </marker>
     </defs>
     {/* Body to Mind */}
-    <line x1="43" y1="35" x2="28" y2="60" stroke="#A0AEC0" strokeWidth="1.5" markerStart="url(#arrowhead-start)" markerEnd="url(#arrowhead-end)" />
+    <line x1="43" y1="35" x2="28" y2="60" stroke="#A0AEC0" strokeWidth="0.5" markerStart="url(#arrowhead-start)" markerEnd="url(#arrowhead-end)" />
     {/* Body to Heart */}
-    <line x1="57" y1="35" x2="72" y2="60" stroke="#A0AEC0" strokeWidth="1.5" markerStart="url(#arrowhead-start)" markerEnd="url(#arrowhead-end)" />
+    <line x1="57" y1="35" x2="72" y2="60" stroke="#A0AEC0" strokeWidth="0.5" markerStart="url(#arrowhead-start)" markerEnd="url(#arrowhead-end)" />
     {/* Mind to Heart */}
-    <line x1="38" y1="75" x2="62" y2="75" stroke="#A0AEC0" strokeWidth="1.5" markerStart="url(#arrowhead-start)" markerEnd="url(#arrowhead-end)" />
+    <line x1="38" y1="75" x2="62" y2="75" stroke="#A0AEC0" strokeWidth="0.5" markerStart="url(#arrowhead-start)" markerEnd="url(#arrowhead-end)" />
   </svg>
 );
 
