@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import Score from './components/Score'
 import Worksheet from './components/Worksheet'
+import TrendGraph from './components/TrendGraph'
 import DataManager from './components/DataManager'
 
 const DEFAULT_SCORES = {
@@ -163,6 +164,8 @@ function App() {
         notes={notes}
         setNotes={setNotes}
       />
+
+      <TrendGraph historyData={historyData} />
 
       <DataManager 
         historyData={historyData}
