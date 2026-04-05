@@ -1,0 +1,179 @@
+.worksheet-container {
+  margin-top: 2rem;
+}
+
+.text-secondary {
+  color: var(--text-secondary);
+}
+.text-sm {
+  font-size: 0.875rem;
+}
+
+.note-controls {
+  flex-wrap: wrap;
+  background: var(--bg-main);
+  padding: 1rem;
+  border-radius: var(--radius-lg);
+}
+
+.note-input {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  outline: none;
+  min-width: 250px;
+  transition: border-color 0.2s;
+}
+
+.note-input:focus {
+  border-color: var(--accent-mind);
+}
+
+.note-select {
+  padding: 0.5rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  outline: none;
+  background: white;
+  font-family: inherit;
+}
+
+.add-note-btn {
+  background: var(--text-primary);
+  color: white;
+}
+.add-note-btn:hover {
+  background: #1a202c;
+}
+
+/* Board */
+.worksheet-board {
+  position: relative;
+  width: 100%;
+  height: 400px;
+  background-color: #fafbfc;
+  border: 2px dashed var(--border-color);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  touch-action: none; /* prevent scrolling when dragging on touch devices */
+}
+
+/* Tank */
+.tank-wrapper {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none; /* Let clicks pass through if needed, though mostly it's just visual */
+  z-index: 0;
+}
+
+.tank-container {
+  width: 120px;
+  height: 250px;
+  background: white;
+  border: 4px solid var(--border-color);
+  border-radius: 60px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.1);
+}
+
+.tank-water {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(180deg, #63b3ed 0%, #3182ce 100%);
+  transition: height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Ripple effect top of water */
+.tank-water::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: -50%;
+  width: 200%;
+  height: 20px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 50%;
+}
+
+.tank-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  font-weight: 700;
+  font-size: 1.5rem;
+  text-shadow: 0 1px 2px rgba(255,255,255,0.8);
+}
+
+.tank-label {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* Sticky Notes */
+.sticky-note {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 140px;
+  min-height: 80px;
+  padding: 1rem;
+  border-radius: 4px;
+  box-shadow: var(--shadow-md);
+  user-select: none;
+  cursor: grab;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  word-break: break-word;
+}
+
+.sticky-note:active {
+  cursor: grabbing;
+  box-shadow: var(--shadow-lg);
+}
+
+.sticky-note.positive {
+  background-color: #c6f6d5;
+  border-left: 4px solid var(--accent-body);
+  color: #22543d;
+}
+
+.sticky-note.negative {
+  background-color: #fed7d7;
+  border-left: 4px solid #e53e3e;
+  color: #742a2a;
+}
+
+.del-btn {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  background: rgba(0,0,0,0.05);
+  border: none;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: #4a5568;
+  padding: 0;
+}
+
+.del-btn:hover {
+  background: rgba(0,0,0,0.1);
+  color: #1a202c;
+}

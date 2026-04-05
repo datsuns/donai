@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import Score, { CHECKLIST_ITEMS } from './components/Score'
+import Worksheet from './components/Worksheet'
 
 function App() {
   const [scores, setScores] = useState({
@@ -7,6 +8,11 @@ function App() {
     body: new Array(CHECKLIST_ITEMS.body.length).fill(false),
     heart: new Array(CHECKLIST_ITEMS.heart.length).fill(false),
   });
+
+  const [notes, setNotes] = useState([]);
+
+  // Calculate Mind score for the Worksheet tank
+  const mindScore = scores.mind.filter(Boolean).length;
 
   return (
     <div className="container">
@@ -16,6 +22,12 @@ function App() {
       </p>
       
       <Score scores={scores} setScores={setScores} />
+      
+      <Worksheet 
+        mindScore={mindScore}
+        notes={notes}
+        setNotes={setNotes}
+      />
     </div>
   )
 }
