@@ -1,6 +1,7 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import Score, { CHECKLIST_ITEMS } from './components/Score'
 import Worksheet from './components/Worksheet'
+import DataManager from './components/DataManager'
 
 function App() {
   const [scores, setScores] = useState({
@@ -10,6 +11,35 @@ function App() {
   });
 
   const [notes, setNotes] = useState([]);
+  const [isLoaded, setIsLoaded] = useState(false);
+
+  // Load from local storage
+  useEffect(() => {
+    const savedScores = localStorage.getItem('donai_scores');
+    const savedNotes = localStorage.getItem('donai_notes');
+    if (savedScores) setScores(JSON.parse(savedScores));
+    if (savedNotes) {
+      // Validate structure roughly
+      const parsedNotes = JSON.parse(savedNotes);
+      if (Array.isArray(parsedNotes)) {
+        setNotes(parsedNotes);
+      }
+    }
+    setIsLoaded(true);
+  }, []);
+
+  // Save to local storage
+  useEffect(() => {
+    if (isLoaded) {
+      localStorage.setItem('donai_scores', JSON.stringify(scores));
+      localStorage.setItem('donai_notes', JSON.stringify(notes));
+    }
+  }, [scores, notes, isLoaded]);
+
+  const handleImport = (importedScores, importedNotes) => {
+    setScores(importedScores);
+    setNotes(importedNotes);
+  };
 
   // Calculate Mind score for the Worksheet tank
   const mindScore = scores.mind.filter(Boolean).length;
@@ -27,6 +57,12 @@ function App() {
         mindScore={mindScore}
         notes={notes}
         setNotes={setNotes}
+      />
+
+      <DataManager 
+        scores={scores}
+        notes={notes}
+        onImport={handleImport}
       />
     </div>
   )

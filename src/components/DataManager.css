@@ -1,0 +1,56 @@
+.data-manager {
+  margin-top: 3rem;
+  margin-bottom: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  justify-content: center;
+}
+
+.manager-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.manager-title {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.manager-actions {
+  display: flex;
+  gap: 1rem;
+}
+
+.btn-export, .btn-import {
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-export {
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-export:hover {
+  background-color: #e2e8f0;
+}
+
+.btn-import {
+  background-color: var(--text-primary);
+  color: white;
+}
+
+.btn-import:hover {
+  background-color: #1a202c;
+}
