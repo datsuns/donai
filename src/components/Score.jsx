@@ -26,25 +26,25 @@ const HeartIcon = () => (
 );
 
 const ArrowsOverlay = () => (
-  <svg className="arrows-overlay" viewBox="0 0 100 100" preserveAspectRatio="none">
+  <svg className="arrows-overlay" style={{width: '100%', height: '100%', position: 'absolute', top: 0, left: 0, pointerEvents: 'none', zIndex: 1}}>
     <defs>
-      {/* userSpaceOnUseでストローク幅の影響をリセットし、きれいな三角形を描画 */}
-      <marker id="arrowhead-start" markerWidth="8" markerHeight="8" refX="0" refY="4" orient="auto" markerUnits="userSpaceOnUse">
-        <polygon points="8,0 0,4 8,8" fill="#A0AEC0" />
+      {/* 座標系をスクリーンピクセル(1:1)にして歪みを完全に防ぐ */}
+      <marker id="arrowhead-start" markerWidth="10" markerHeight="10" refX="0" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+        <polygon points="10,0 0,5 10,10" fill="#A0AEC0" />
       </marker>
-      <marker id="arrowhead-end" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
-        <polygon points="0,0 8,4 0,8" fill="#A0AEC0" />
+      <marker id="arrowhead-end" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+        <polygon points="0,0 10,5 0,10" fill="#A0AEC0" />
       </marker>
     </defs>
     
-    {/* Body to Mind (長さを短くし、開始位置を下げる) */}
-    <line x1="38" y1="46" x2="30" y2="60" stroke="#A0AEC0" strokeWidth="1" markerStart="url(#arrowhead-start)" markerEnd="url(#arrowhead-end)" />
+    {/* Body to Mind (座標の代わりに%指定を用いてコンテナに追従させる) */}
+    <line x1="38%" y1="46%" x2="30%" y2="60%" stroke="#A0AEC0" strokeWidth="2" markerStart="url(#arrowhead-start)" markerEnd="url(#arrowhead-end)" />
     
     {/* Body to Heart */}
-    <line x1="62" y1="46" x2="70" y2="60" stroke="#A0AEC0" strokeWidth="1" markerStart="url(#arrowhead-start)" markerEnd="url(#arrowhead-end)" />
+    <line x1="62%" y1="46%" x2="70%" y2="60%" stroke="#A0AEC0" strokeWidth="2" markerStart="url(#arrowhead-start)" markerEnd="url(#arrowhead-end)" />
     
     {/* Mind to Heart */}
-    <line x1="42" y1="72" x2="58" y2="72" stroke="#A0AEC0" strokeWidth="1" markerStart="url(#arrowhead-start)" markerEnd="url(#arrowhead-end)" />
+    <line x1="42%" y1="72%" x2="58%" y2="72%" stroke="#A0AEC0" strokeWidth="2" markerStart="url(#arrowhead-start)" markerEnd="url(#arrowhead-end)" />
   </svg>
 );
 
